@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Encuesta Municipalidad Distrital de Susapaya 2026</title>
+<title>ENCUESTA PARA EL DISTRITO DE SUSAPAYA</title>
 <style>
   :root{
     --azul:#1f4e8c;
@@ -148,17 +148,6 @@
     border-top:1px solid var(--linea);
     padding-top:14px;
   }
-  .reset{
-    display:block;
-    margin:18px auto 0;
-    font-family:Arial, sans-serif;
-    font-size:11px;
-    color:#aaa;
-    background:none;
-    border:none;
-    text-decoration:underline;
-    cursor:pointer;
-  }
   .gracias{
     text-align:center;
     font-family:Arial, sans-serif;
@@ -174,7 +163,7 @@
 <div class="wrap">
   <header>
     <div class="eyebrow">Elecciones Regionales y Municipales 2026</div>
-    <h1>Encuesta Municipalidad<br>Distrital de Susapaya</h1>
+    <h1>ENCUESTA PARA EL<br>DISTRITO DE SUSAPAYA</h1>
     <div class="sub">Haz clic en el simbolo de tu opcion preferida - un voto por dispositivo</div>
   </header>
 
@@ -234,7 +223,6 @@
   <div class="total">Total de votos: <b id="total">0</b></div>
 
   <div class="aviso">Encuesta informal e independiente sobre la Municipalidad Distrital de Susapaya. No tiene caracter oficial ni electoral.</div>
-  <button class="reset" id="reset">Borrar mi voto (solo en este dispositivo)</button>
 </div>
 
 <script>
@@ -308,15 +296,6 @@ async function votar(id){
 
 document.querySelectorAll(".opcion").forEach(btn=>{
   btn.addEventListener("click", ()=> votar(btn.dataset.id));
-});
-
-document.getElementById("reset").addEventListener("click", ()=>{
-  localStorage.removeItem(YA_VOTO_KEY);
-  document.querySelectorAll(".opcion").forEach(b=>{
-    b.classList.remove("elegido");
-    b.disabled = false;
-  });
-  document.getElementById("gracias").textContent = "";
 });
 
 (async ()=>{
